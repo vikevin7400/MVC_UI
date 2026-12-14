@@ -1,0 +1,28 @@
+<a href="/addForm">Add Employee</a>
+<hr>
+<center>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Deptartment</th>
+            <th>Actions</th>
+        </tr>
+
+        <% result.forEach( i => { %>
+         <tr>
+            <td><%= i.name %></td>
+            <td><%= i.sal %></td>
+            <td><%= i.dept %></td>
+            <td> 
+                <%# changes 6.0 %>
+                <a href="/edit/<%= i.id %>">Edit</a>
+                <form action="/delete/<%= i.id %>?_method=delete" method="post">
+                    <button type="submit" onclick="return confirm('Are you sure??')">
+                        Delete</button>
+                </form>
+            </td>
+         </tr>
+        <% }) %>
+    </table>
+</center>
